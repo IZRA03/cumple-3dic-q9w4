@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="robots" content="noindex,nofollow">
+<meta name="darkreader-lock">
 <title>Feliz cumple Feñita</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -253,8 +254,8 @@ a.btn{text-decoration:none;display:inline-block}
     <h2>REGALO 3</h2>
     <div class="card">
       <img class="spr" id="control" alt="" src="img/control.png">
-      <div class="t">GIFT CARD<small>para tu Steam, miamor</small></div>
-      <div class="raspa"><span id="codigo"></span><canvas id="rasca"></canvas></div>
+      <div class="t">GIFT CARD</div>
+      <div class="raspa"><span id="codigo" style="white-space:nowrap;letter-spacing:0;font-size:clamp(9px,2.7vmin,17px)"></span><canvas id="rasca"></canvas></div>
     </div>
     <div class="sub" id="giftTxt">raspa con el dedo para ver tu sorpresa</div>
     <button class="btn small alt" id="comoBtn" style="display:none">¿CÓMO LO CANJEO?</button>
@@ -286,7 +287,7 @@ a.btn{text-decoration:none;display:inline-block}
     <div class="pasoN wow">¡WOW! HAS GANADO UN REGALO</div>
     <div class="pasoT">Comidita gratis por hoy, Feñita :3<br>¿Qué se te antoja? Elige lo que quieras :3</div>
     <div class="row" id="antojoOps"></div>
-    <input id="antojoOtro" type="text" maxlength="60" placeholder="o escribe otra cosa…" autocomplete="off">
+    <input id="antojoOtro" type="text" maxlength="60" placeholder="escribe qué se te antoja…" autocomplete="off">
     <div class="row">
       <button class="btn small alt" id="antojoCerrar">CERRAR</button>
       <a class="btn small" id="antojoIr" target="_blank" rel="noopener">CANJEAR 💬</a>
@@ -483,14 +484,16 @@ $("#pasoAnt").onclick = ()=>{ paso(nPaso-1); bip(440); };
 $("#pasoSig").onclick = ()=>{ paso(nPaso+1); bip(620); };
 
 /* ---------- regalo extra: el antojo ---------- */
-const ANTOJOS = ["🍣 Sushi","🍕 Pizza","🍔 Hamburguesa","🌭 Completos","🍟 Papas fritas","🍦 Helado","🧋 Bubble tea"];
+const ESP = "✨ Pedir algo especial :3";
+const ANTOJOS = ["🍔 Hamburguesa","🍕 Pizza","🍣 Sushi",ESP];
 let antojo = ANTOJOS[0];
 function pintarAntojo(){
-  const otro = $("#antojoOtro").value.trim(), q = otro || antojo;
-  $$("#antojoOps button").forEach(b=>b.classList.toggle("sel", !otro && b.textContent===antojo));
+  const esp = antojo===ESP, otro = $("#antojoOtro").value.trim(), q = esp ? (otro || "algo especial") : antojo;
+  $("#antojoOtro").style.display = esp ? "" : "none";
+  $$("#antojoOps button").forEach(b=>b.classList.toggle("sel", b.textContent===antojo));
   $("#antojoIr").href = "https://wa.me/" + TEL + "?text=" + encodeURIComponent(`kero: ${q} :3`); }
 $("#antojoOps").innerHTML = ANTOJOS.map(t=>`<button class="btn small alt">${t}</button>`).join("");
-$$("#antojoOps button").forEach(b=>b.onclick = ()=>{ antojo = b.textContent; $("#antojoOtro").value = ""; bip(620); pintarAntojo(); });
+$$("#antojoOps button").forEach(b=>b.onclick = ()=>{ antojo = b.textContent; bip(620); pintarAntojo(); if(antojo===ESP) $("#antojoOtro").focus(); });
 $("#antojoOtro").oninput = pintarAntojo;
 $("#antojoBtn").onclick = ()=>{ pintarAntojo(); $("#antojo").classList.add("on"); bip(520); };
 $("#antojoCerrar").onclick = ()=>{ $("#antojo").classList.remove("on"); bip(520); };
